@@ -1,0 +1,44 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    & > .preset {
+        padding: 6px 12px;
+        border-radius: 4px;
+        border: 2px solid;
+        cursor: pointer;
+        font-size: 16px;
+    }
+}
+
+/* Explains a disabled submit button, so it reads as a correction to make
+   rather than as a warning about what the ban will do. */
+.invalid {
+    font-size: 0.9em;
+    color: var(--danger);
+}
+
+/* The pixel count sits directly above the submit button and has to read as a
+   warning, not as a status line - it is the only thing between a targeted
+   revert and erasing an afternoon of somebody else's art. */
+.preview {
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    font-size: 0.9em;
+}

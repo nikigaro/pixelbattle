@@ -1,0 +1,71 @@
+@import "../../../styles/media.css";
+
+.window {
+    background-color: var(--window-background);
+    border-radius: 8px;
+    pointer-events: auto;
+    transform-origin: top right;
+    display: inline-block;
+    transition: background-color 0.5s ease;
+
+    &.opened {
+        background-color: var(--window-background-selected);
+    }
+}
+
+.title {
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 20px;
+    padding: 12px;
+    display: block;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    text-align: left;
+}
+
+.content {
+    padding: 0 12px;
+    max-height: 0;
+    max-width: 0;
+    opacity: 0;
+    transition:
+        max-height 0.3s ease,
+        padding-bottom 0.3s ease,
+        max-width 0.3s ease 0.3s,
+        opacity 0.3s ease 0.3s;
+    overflow: hidden;
+
+    .opened & {
+        max-height: 600px;
+        max-width: 500px;
+        opacity: 1;
+        padding-bottom: 12px;
+        transition:
+            max-width 0.3s ease,
+            max-height 0.3s ease 0.3s,
+            padding-bottom 0.3s ease 0.3s,
+            opacity 0.3s ease;
+    }
+}
+
+@media (--mobile) {
+    .container {
+        /* Scales down with viewport height instead of a flat 400px, so
+           an open window doesn't out-compete the always-visible bottom
+           toolbar for space on short screens - see the shared custom
+           property's comment in styles/variables.css. */
+        max-height: var(--window-mobile-max-content-height);
+        overflow-x: hidden;
+        /* Same touch-scroll declarations as .scrollYTouch in
+           utilities.module.css (kept inline, not composed: lightningcss
+           doesn't allow `composes` inside a nested @media rule). */
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        /* The sidebar this sits in scrolls horizontally (scroll-snap
+           carousel); without an explicit pan-y hint iOS Safari sometimes
+           routes a vertical swipe here to the outer carousel instead. */
+        touch-action: pan-y;
+    }
+}

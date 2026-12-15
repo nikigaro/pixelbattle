@@ -1,0 +1,87 @@
+name: Cloudflare Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Choose an environment to deploy to: <next | prod>"
+        required: true
+        default: "next"
+        type: choice
+        options:
+          - next
+          - prod
+      backend:
+        description: "Backend origin the build talks to, e.g. a staging API for testers"
+        required: true
+        default: "https://next-api.pixelbattle.fun"
+        type: string
+      # Required: the socket is its own listener on its own host now, and the
+      # API host has no /socket at all - a build left to fall back to
+      # `backend` never connects, and says so only as a 1006 reconnect loop.
+      socket:
+        description: "Socket origin, e.g. https://socket.pixelbattle.fun - the API host does not serve /socket"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Baked into the bundle at build time, so it is a property of the build
+      # rather than of the Pages project it lands on - a next deploy pointed
+      # at the prod API is indistinguishable from prod to the browser.
+      VITE_BACKEND: ${{ github.event.inputs.backend }}
+      NODE_VERSION: "26"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: git submodule update --init -- proto shared i18n
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile
+      - uses: bufbuild/buf-action@v1
+        with:
+          setup_only: true
+      - run: pnpm proto:generate
+
+      - name: Check socket origin
+        if: ${{ github.event.inputs.socket == '' || github.event.inputs.socket == github.event.inputs.backend }}
+        run: |
+          echo "::error::socket must be the socket host, not blank and not the API host"
+          exit 1
+
+      - run: pnpm build
+        env:
+          VITE_SOCKET: ${{ github.event.inputs.socket }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: build-output
+          path: ./dist
+          retention-days: 1
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: build-output
+          path: ./dist
+
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ./dist --project-name=pixelbattle-${{ github.event.inputs.environment }}

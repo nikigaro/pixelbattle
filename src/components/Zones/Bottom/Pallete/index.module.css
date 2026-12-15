@@ -1,0 +1,63 @@
+@import "../../../../styles/media.css";
+
+.palette {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    /* position absolute
+    bottom 0
+    right 50%
+    transform translateX(50%)  */
+    gap: 10px;
+    background-color: var(--window-background);
+    /* border-radius 8px 8px 0 0  */
+    border-radius: 8px;
+    padding: 10px;
+    --size: 25px;
+    pointer-events: auto;
+    transform-origin: bottom center;
+    /* transition all 0.2s ease-in-out  */
+    /* overflow hidden  */
+    /* border-color: var(--selected); */
+
+    @media (--narrow) {
+        gap: 10px;
+        flex-direction: column;
+        /* align-items center  */
+        /* justify-content center  */
+        /* background-color red  */
+        /* inset 0 auto  */
+        border-radius: 0;
+        /* Bigger touch targets on mobile - every swatch/button in the
+           bar sizes off this custom property. */
+        --size: 34px;
+    }
+
+    /* With everything but ColorCreate's own wrapper hidden (see
+       Palette/index.tsx), this bar's only remaining content is the
+       color-picker popup, itself positioned relative to Workspace's
+       .workspace rather than this element (see Create/index.css) - so
+       .palette itself is left with nothing to actually wrap, but its
+       own padding/background still rendered as a small solid strip
+       sitting at wherever it naturally flows to, independent of (and
+       not necessarily aligned with) the popup's own position. */
+    &.emptied {
+        padding: 0;
+        background-color: transparent;
+    }
+}
+.hr {
+    display: block;
+    height: var(--size);
+    border-radius: 1px;
+    width: 2px;
+    background-color: var(--white);
+    margin: 0;
+    border: none;
+
+    @media (--narrow) {
+        width: var(--size);
+        height: 2px;
+    }
+}

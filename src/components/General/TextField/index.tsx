@@ -1,0 +1,60 @@
+import styles from "./index.module.css";
+
+interface TextFieldProps {
+    placeholder: string;
+    value?: string;
+    onInput: (value: string) => void;
+    /**
+     * Fires when editing ends. A bounded field needs this: enforcing the
+     * bounds on every keystroke makes the field impossible to type into (see
+     * `@utils`' numericField), so the correction belongs here instead.
+     */
+    onBlur?: (value: string) => void;
+    min?: number;
+    max?: number;
+    /**
+     * A number input's arrow/wheel increment, and with it what the browser
+     * treats as a valid entry - `step={1}` is what makes the spinner walk in
+     * whole numbers and marks a typed fraction invalid.
+     */
+    step?: number;
+    type?: "text" | "number" | "datetime-local";
+    defaultValue?: string;
+    disabled?: boolean;
+}
+
+export const TextField = ({
+    placeholder,
+    onInput,
+    onBlur,
+    min,
+    max,
+    step,
+    type = "text",
+    defaultValue,
+    value,
+    disabled,
+}: TextFieldProps) => {
+    // min/max mean "length" on a text input and "value" on a number one;
+    // forwarding both to a datetime-local input would instead be read as a
+    // date range, so each pair only goes where it actually applies.
+    const inputAttributes =
+        type === "text"
+            ? { type, minLength: min, maxLength: max }
+            : type === "number"
+              ? { type, min, max, step }
+              : { type };
+
+    return (
+        <input
+            {...inputAttributes}
+            className={styles.input}
+            value={value}
+            placeholder={placeholder}
+            onInput={(event) => onInput(event.currentTarget.value)}
+            onBlur={(event) => onBlur?.(event.currentTarget.value)}
+            defaultValue={defaultValue}
+            disabled={disabled}
+        />
+    );
+};

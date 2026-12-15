@@ -1,0 +1,46 @@
+@import "../../../styles/media.css";
+
+.wrapper {
+    display: grid;
+    /* grid-template-rows 1fr 1fr */
+    grid-template-areas: "Cooldown Coordinates" "Palette Palette";
+    align-items: end;
+    align-self: center;
+    pointer-events: none;
+    margin-top: auto;
+    gap: 5px;
+    /* This toolbar must never lose the fight for space against an open
+       sidebar panel above it in the same flex column - it's the only
+       always-visible control surface. */
+    flex-shrink: 0;
+
+    @media (--narrow) {
+        align-self: stretch;
+    }
+}
+
+.cooldown {
+    grid-area: Cooldown;
+    justify-self: start;
+
+    @media (--narrow) {
+        margin-left: 5px;
+    }
+}
+
+.coordinates {
+    grid-area: Coordinates;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-end;
+
+    @media (--narrow) {
+        margin-right: 5px;
+    }
+}
+
+.palette {
+    grid-area: Palette;
+}

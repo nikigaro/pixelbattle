@@ -1,0 +1,188 @@
+@import "../../styles/media.css";
+
+/* The shell this sits in is built for the canvas: #app is 100dvh with
+   overflow: hidden, and body suppresses document scrolling outright so a
+   touch-drag cannot rubber-band the page out from under the Place gesture.
+   A panel is not a canvas - it is two thousand pixels of forms on a phone -
+   and with nothing between the two it was cut off at the fold, the whole
+   schedule section and every button under it unreachable.
+
+   So the page carries its own scrollport: flex: 1 to take the room left
+   under the header, min-height: 0 so it is allowed to be shorter than its
+   content (a flex item's floor is its content's height otherwise, which is
+   what pushed the overflow back out to the clipped shell), and the scrolling
+   on itself. */
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(900px, 100%);
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+    /* The app's reset is Meyer's, which predates border-box and does not set
+       it, so this width is the *content* box and the 16px of side padding is
+       added to it: 100% of the window plus 32px, clipped by a shell that does
+       not scroll sideways. Anything past the right edge - the "На холст"
+       button, the right column of every field row - was simply gone. Set per
+       element, as TextField already does for the same reason: making it
+       global would quietly resize every width in the app. */
+    box-sizing: border-box;
+
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    /* The shell sets overscroll-behavior: none for the canvas' sake; this
+       keeps a scroll that runs off the end of the panel from reaching it. */
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    border-radius: 8px;
+    background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.title {
+    font-size: 1.5em;
+}
+
+.subtitle {
+    font-size: 1.1em;
+}
+
+.muted {
+    opacity: 0.6;
+    font-size: 0.9em;
+}
+
+.error {
+    color: #ff6b6b;
+    font-size: 0.9em;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px 16px;
+}
+
+.fact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.fact dt {
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.5;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field > span {
+    font-size: 0.8em;
+    opacity: 0.7;
+}
+
+.select {
+    padding: 8px;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+/* Native option lists inherit the page's dark background on some platforms
+   but not others - pin it so the menu is never white-on-white. */
+.select option {
+    background: #1b1b1b;
+    color: #fff;
+}
+
+.actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Wraps so an editor can take a line of its own below the row. */
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    border-radius: 6px;
+}
+
+/* An editor opened inside a mode's row. The row itself is a space-between
+   flex line - name on the left, buttons on the right - so a form dropped into
+   it becomes a third column squeezed between them. This takes the whole width
+   underneath instead, which is where a form belongs. */
+.itemEditor {
+    flex-basis: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.itemInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+@media (--narrow) {
+    .item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Toasts on a page that is one long column. Taken out of the flow, or the
+   stack's own top margin pushes the whole panel down by the height of a
+   notification that is not even showing. */
+.notices {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: var(--notifications-z);
+}

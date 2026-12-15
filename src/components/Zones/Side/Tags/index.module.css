@@ -1,0 +1,223 @@
+@import "../../../../styles/media.css";
+
+.empty {
+    color: var(--gray-text);
+    text-align: center;
+    margin: 0;
+    padding: 8px 0;
+}
+
+.search {
+    margin-bottom: 8px;
+}
+
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 220px;
+}
+
+/* The row itself is the control, not the name inside it: a tag name is a
+   short word, and a phone-sized tap at the end of a row that looks clickable
+   should not miss. A dissolved tag renders the same box as a <div>, which is
+   what keeps it inert while looking like part of the list. */
+.row {
+    display: grid;
+    /* Rank is fixed-width so the names line up however many digits it takes;
+       the count column is sized to its content and the name takes the rest. */
+    grid-template-columns: 1.5em 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 4px;
+
+    appearance: none;
+    width: 100%;
+    /* Explicit because the two row elements disagree by default: a <button> is
+       border-box in every UA stylesheet, a <div> is content-box, and with
+       `width: 100%` and 6px of side padding that made every dissolved tag's row
+       12px wider than a live one - so its bar and count sat a step to the right
+       of the rows above and below, and the column stopped being comparable at a
+       glance. The reset this project uses (Meyer) sets no box-sizing at all. */
+    box-sizing: border-box;
+    background: none;
+    border: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+}
+
+button.row {
+    cursor: pointer;
+}
+
+/* A search result is not a standing, so it has no rank column - dropping it
+   rather than leaving it blank keeps the names flush with the field above. */
+.found {
+    grid-template-columns: 1fr auto;
+}
+
+.members {
+    color: var(--gray-text);
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+}
+
+button.row:hover {
+    background-color: var(--window-background-2);
+}
+
+button.row:hover .name {
+    text-decoration: underline;
+}
+
+/* The viewer's own tag, so it is findable without reading every row. */
+.own {
+    background-color: var(--window-background-selected);
+}
+
+.rank {
+    color: var(--gray-text);
+    font-size: 0.85em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Top three read as a podium. Deliberately a gradient on the text rather than
+   a medal glyph - it survives at the small size this panel renders at. */
+.list > li:nth-child(1) .rank,
+.list > li:nth-child(2) .rank,
+.list > li:nth-child(3) .rank {
+    font-weight: bold;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.list > li:nth-child(1) .rank {
+    background-image: linear-gradient(180deg, #ffe259, #d4a017);
+}
+
+.list > li:nth-child(2) .rank {
+    background-image: linear-gradient(180deg, #e8e8e8, #9a9a9a);
+}
+
+.list > li:nth-child(3) .rank {
+    background-image: linear-gradient(180deg, #e0a172, #a05a2c);
+}
+
+.name {
+    color: var(--tag-color, var(--white));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.name::before {
+    content: "#";
+    color: var(--gray-text);
+    margin-right: 1px;
+}
+
+/* A tag that no longer exists, still holding the canvas it painted. Its row is
+   not a button, so it neither highlights nor underlines on hover. */
+.gone {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
+
+.count {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 5.5em;
+    padding: 2px 4px;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9em;
+}
+
+/* Share of the canvas, drawn behind the number so the column stays readable
+   whichever way the values scale. */
+.bar {
+    position: absolute;
+    inset: 0;
+    right: auto;
+    background-color: var(--tag-color, var(--primary));
+    opacity: 0.35;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.value {
+    position: relative;
+}
+
+/* Separated from the standings because it is a different kind of thing: the
+   list is about the season, this is about you. */
+.footer {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--window-background-2);
+
+    @media (--mobile) {
+        /* The panel body scrolls on a short screen (WindowBox's .container,
+           capped at 40dvh), and this is the last thing in it - so a full
+           standings list pushes the only way to create or join a tag out of
+           sight, behind a scrollbar nothing suggests is there. Pinned to the
+           bottom of the scrollport instead, opaque so the rows pass under it.
+
+           Scoped to the same breakpoint as that cap: on desktop the nearest
+           scrolling ancestor is the sidebar column, and sticking to *its*
+           bottom would float the footer up over the standings whenever the
+           panel's own tail is scrolled past. */
+        position: sticky;
+        bottom: 0;
+        background-color: var(--window-background-selected);
+    }
+}
+
+.hint {
+    color: var(--gray-text);
+    font-size: 0.85em;
+    text-align: center;
+    margin: 0;
+}
+
+.mine {
+    appearance: none;
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    background: none;
+    border: none;
+    padding: 4px 6px;
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.mine:hover {
+    background-color: var(--window-background-2);
+}
+
+.mineLabel {
+    color: var(--gray-text);
+    font-size: 0.85em;
+}
+
+.mineName {
+    color: var(--tag-color, var(--white));
+}
+
+.mineName::before {
+    content: "#";
+    color: var(--gray-text);
+    margin-right: 1px;
+}

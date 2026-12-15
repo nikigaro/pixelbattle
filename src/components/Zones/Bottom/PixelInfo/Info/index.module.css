@@ -1,0 +1,60 @@
+.wrapper {
+    background-color: var(--window-background);
+    border-radius: 4px;
+    padding: 5px 10px;
+    transition: opacity 0.2s ease;
+    /* animation: appear 0.2s ease-in-out forwards; */
+}
+.empty {
+    opacity: 0;
+}
+/* The team's own color, already lifted clear of the black panel by
+   tagColor() - see its note. */
+.tag {
+    color: var(--tag-color, inherit);
+}
+
+.tag::before {
+    content: "#";
+    /* --gray-text, not --grey-text: variables.css only defines the former, so
+       the old spelling fell back to `inherit` and rendered at full brightness.
+       Deliberately not tinted with the tag - the hash is punctuation, and
+       coloring it would make the chip read as part of the nickname. */
+    color: var(--gray-text);
+    margin-inline: 5px;
+}
+/* The bottom bar stacks right-aligned, so this sits directly under the author
+   line rather than beside it.
+
+   NB: --gray-text, not --grey-text. Several files in this tree reference the
+   latter, which variables.css does not define - so those fall back to
+   `inherit` and render at full brightness instead of muted. */
+.placedAt {
+    display: block;
+    text-align: right;
+    color: var(--gray-text);
+    font-size: 0.85em;
+}
+/* Under the time, in the same muted voice: a reading about the area the pixel
+   is in, not about the pixel. */
+.sector {
+    display: block;
+    text-align: right;
+    color: var(--gray-text);
+    font-size: 0.85em;
+}
+.author {
+    color: var(--color, inherit);
+    text-shadow:
+        0 0 8px var(--color, transparent),
+        0 0 20px color-mix(in srgb, var(--color, transparent) 50%, transparent);
+}
+/* @keyframes appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+} */

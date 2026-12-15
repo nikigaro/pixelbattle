@@ -1,0 +1,60 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    /* Without this a flex column's default is stretch - a bare action button
+       (Key bindings, Technologies used) has no row of its own to size
+       against and so filled the section's whole width, edge to edge, next
+       to .cursor rows that are compact everywhere but the label/button gap
+       they set on purpose. Left to its own content width, it reads the same
+       as any other button instead. */
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+
+.sectionTitle {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gray-text);
+}
+
+.divider {
+    composes: divider from "../../../../styles/utilities.module.css";
+    margin: 0;
+}
+
+.params {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: start;
+    max-width: 400px;
+}
+
+.cursor {
+    display: flex;
+    flex-direction: row;
+    place-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Every button in this column is one of a handful of known short labels
+   (Виден/Плавный/Скрыт, Снизу/У курсора, Русский/English) - sized to its own
+   text alone, the column's right edge lined up but the left one stayed
+   ragged, and clicking one shifted its own width under the cursor. One
+   min-width shared by the whole column, rather than per label set, is what
+   keeps it a column at all. */
+.cursor button {
+    min-width: 108px;
+}

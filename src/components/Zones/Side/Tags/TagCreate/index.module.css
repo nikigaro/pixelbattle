@@ -1,0 +1,27 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.error {
+    color: var(--danger);
+    font-size: 0.8em;
+    margin: 0;
+}
+
+/* Checkbox brings its own row layout and gap; this only tones the label down
+   to match the rest of the form. */
+.mode {
+    font-size: 0.9em;
+    color: var(--gray-text);
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.actions > * {
+    flex: 1;
+}

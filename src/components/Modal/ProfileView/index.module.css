@@ -1,0 +1,101 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.block {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+}
+
+.header {
+    display: flex;
+    align-items: end;
+    gap: 10px;
+}
+
+/* .avatar and .username moved to the Avatar and UsernameEditor
+   subcomponents, which own those elements now. */
+
+.block:last-of-type {
+    align-items: flex-start;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+}
+
+.business {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    /* The username turns into an edit form in place, which is much taller than
+       the role label beside it - let that wrap rather than stretch the row. */
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.parameter {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.separator {
+    composes: divider from "../../../styles/utilities.module.css";
+    margin: 0;
+}
+
+/* The player's tag, linking through to it. Styled as text, not a control -
+   it sits in a row of profile facts, not among the action buttons. */
+.identity {
+    /* Stacks the name row above the tag chip. min-width: 0 so a long nickname
+       ellipsises inside the header instead of pushing the avatar off. */
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.tag {
+    composes: unstyledButton from "../../../styles/utilities.module.css";
+    align-self: flex-start;
+    color: var(--tag-color, var(--white));
+}
+
+.tag::before {
+    content: "#";
+    color: var(--gray-text);
+    margin-right: 1px;
+}
+
+.tag:hover {
+    text-decoration: underline;
+}
+
+/* A parameter value that copies itself on click (user id, Discord id) - the
+   cursor alone didn't say so, so a clipboard glyph rides along and dims like
+   every other secondary icon button in this modal (RoleEditor/UsernameEditor's
+   pencil), rather than competing with the value text at full opacity. */
+.copyable {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.copyable svg {
+    opacity: 0.45;
+    transition: opacity 0.15s ease;
+    flex-shrink: 0;
+}
+
+.copyable:hover svg {
+    opacity: 1;
+}

@@ -1,0 +1,73 @@
+/* The dropdown around this is `inline-flex`, so it is only as wide as its
+   widest child asks to be. `width: 100%` of that is circular - it resolves
+   against a width this block is itself supposed to influence - so the rows
+   collapsed to the narrowest thing that fits and the figures wrapped under the
+   mode names. `max-content` states the real requirement: as wide as a row
+   needs, and the dropdown grows to it. */
+.modes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: max-content;
+}
+
+.title {
+    opacity: 0.6;
+    font-size: 13px;
+}
+
+.entry {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mode {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+/* The mode's own color - on Infection literally the color spreading across
+   the canvas, which is what connects the line here to the thing being seen. */
+.swatch {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    border-radius: 3px;
+    background: var(--accent, #555);
+}
+
+/* A button rather than a span, so a touch as well as a mouse can reach the
+   description below - hover's `title` still covers the desktop case. */
+.name {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: var(--accent, inherit);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.description {
+    max-width: 240px;
+    margin: 0;
+    white-space: normal;
+    word-break: break-word;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* Pushed to the right edge of the row, and never wrapped: "13% (4759)" broken
+   across two lines put the count under the percentage and left every row a
+   different height. */
+.detail {
+    margin-left: auto;
+    padding-left: 12px;
+    white-space: nowrap;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+}

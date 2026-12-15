@@ -1,0 +1,31 @@
+:root {
+    --window-background: #000000;
+    --window-background-2: rgba(255, 255, 255, 0.2);
+    --window-background-selected: #191919;
+    --gray-text: rgba(255, 255, 255, 0.7);
+    --primary: #154cb7;
+    --danger: #f35151;
+    --success: #7ad53e;
+    --white: #fff;
+    --black: #000;
+
+    /* Rendered height of the site header. Anything positioned against the top
+       of the viewport (see Notifications on mobile) offsets by this, so the
+       header pins itself to it rather than letting the two drift apart. */
+    --header-height: 50px;
+
+    /* Notifications sit above everything, the modal (999) included.
+       They used to be one step below it, on the reasoning that a modal should
+       always win - but most of what raises a toast is an action taken *inside*
+       one, and the refusal to "Join" landing behind the tag window is a
+       refusal nobody reads. A toast is small, transient and dismissable, so it
+       can be trusted with the top of the stack. */
+    --notifications-z: 1000;
+
+    /* Capped by viewport height (not just a flat 400px) so an open
+       WindowBox never demands more room than a short mobile screen
+       actually has to give - see WindowBox's .container and
+       Zones/Side's .sidebar/.sidebar_container, which both need to
+       agree on this to avoid one starving the other's space. */
+    --window-mobile-max-content-height: min(400px, 40dvh);
+}

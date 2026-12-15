@@ -1,0 +1,57 @@
+@import url("./font.css");
+@import url("./variables.css");
+
+body,
+html {
+    font-family:
+        "Montserrat",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Oxygen,
+        Ubuntu,
+        Cantarell,
+        "Open Sans",
+        "Helvetica Neue",
+        sans-serif;
+    background-color: #282828;
+    overflow: hidden;
+    /* iOS Safari's document-level rubber-band/bounce gesture can still
+       steal a touch-drag meant for the Place canvas even though the
+       canvas itself has touch-action: none - overflow: hidden alone
+       doesn't suppress it, this does. */
+    overscroll-behavior: none;
+}
+
+* {
+    -moz-user-select: none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#app {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: initial !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+    }
+}

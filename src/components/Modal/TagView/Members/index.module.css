@@ -1,0 +1,87 @@
+.state {
+    color: var(--gray-text);
+    text-align: center;
+    padding: 16px 0;
+    margin: 0;
+}
+
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    /* Long rosters scroll inside the modal rather than growing it past the
+       viewport, which would put the close button out of reach. */
+    max-height: min(320px, 50dvh);
+    overflow-y: auto;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 6px;
+    border-radius: 4px;
+}
+
+.row:hover {
+    background-color: var(--window-background-2);
+}
+
+.name {
+    composes: unstyledButton from "../../../../styles/utilities.module.css";
+    color: var(--color, inherit);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.name:hover {
+    text-decoration: underline;
+}
+
+.owner {
+    color: var(--gray-text);
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
+.kick {
+    composes: unstyledButton from "../../../../styles/utilities.module.css";
+    font-size: 0.85em;
+    color: var(--danger);
+    white-space: nowrap;
+}
+
+.kick:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* The owner's two row actions. Transfer is deliberately not danger-red - it is
+   irreversible but not destructive, and coloring both the same would make the
+   riskier one no easier to distinguish. */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.transfer {
+    composes: unstyledButton from "../../../../styles/utilities.module.css";
+    font-size: 0.85em;
+    color: var(--gray-text);
+}
+
+.transfer:hover:not(:disabled) {
+    color: var(--white);
+}
+
+.transfer:disabled {
+    opacity: 0.5;
+    cursor: default;
+}

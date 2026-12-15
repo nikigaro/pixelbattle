@@ -1,0 +1,54 @@
+.wrapper {
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.wrapperActive {
+    background-color: var(--window-background-2);
+}
+
+.input {
+    display: none;
+}
+
+.or {
+    color: var(--grey-text);
+}
+
+.label {
+    font-weight: bold;
+}
+
+/* The step button cycles through labels of very different lengths (Выделить
+   область / Закончить выделение / Очистить буфер) - without this it visibly
+   resized on every click instead of just changing what it says. Sized to
+   the longest of the three, in either locale. */
+.toggle button {
+    min-width: 190px;
+}
+
+.fillConfirm {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.fillPreview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fillSwatch {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background: var(--fill-color);
+    border: 1px solid var(--window-background-2);
+}

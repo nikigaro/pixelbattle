@@ -1,0 +1,144 @@
+.name_wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+
+.name {
+    font-size: 28px;
+    font-weight: 600;
+
+    /* A flex item's default min-width is its content's, not 0 - without this
+       it never shrinks at all, and the season's name wraps onto a second line
+       squeezed under the header's fixed height instead, overlapping whatever
+       sits below it (see the online count beside it, and .status/.online
+       below, which both opt out of shrinking for the same reason in reverse:
+       they are the parts that must not give). */
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The season's own state, reading in front of its name: a bolt while it is
+   being played, a finish flag once it is over. The glyphs come from an
+   external <use> sprite carrying its own white fill, so a running season is
+   marked by weight rather than by color - the flag sits back at partial
+   opacity, the bolt at full. */
+.status {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    opacity: 0.55;
+}
+
+.status_running {
+    opacity: 1;
+}
+
+.online {
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    gap: 10px;
+    align-items: center;
+}
+
+.online_icon {
+    --color: #4ade80;
+
+    width: 12px;
+    height: 12px;
+    background: var(--color);
+    border-radius: 50%;
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: var(--color);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: var(--color);
+        border-radius: 50%;
+        animation: pulse 2s infinite 0.5s;
+    }
+}
+
+/* The dot doubles as the connection lamp, and it is the right place for one:
+   the number beside it is only as live as the socket feeding it, so a count
+   that has stopped updating says so in color instead of quietly being wrong.
+   Amber while a reconnect is in flight, because a second of red on every
+   routine session rotation would cry wolf. */
+.online_icon_connecting {
+    --color: #fbbf24;
+}
+
+.online_icon_offline {
+    --color: #f87171;
+
+    /* The rings are a heartbeat. There isn't one. */
+    &::before,
+    &::after {
+        animation: none;
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+.wrapper {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.params {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.icons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+/* A row rather than a bare icon row: bootstrap-icons glyphs don't share a
+   fill density (a solid play button reads bolder than a thin circle-and-
+   glyph at the same nominal size), which read as a mismatch when the icons
+   sat side by side with nothing else to anchor them. A label carries enough
+   of its own weight that the icon beside it doesn't have to. */
+.mediaLink {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}

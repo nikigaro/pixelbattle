@@ -1,0 +1,47 @@
+.name_wrapper {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+
+    /* This is Header's own flex item (only caller: UniversalName), and a
+       block-level box's automatic minimum size does not inherit the
+       "shrinkable" exemption from a nested flex descendant just because
+       that descendant's own overflow:hidden child (.name in
+       UniversalName's CSS) is individually correct - each level of
+       nesting between the header and the actual text needs this said
+       explicitly, or the season's name holds the whole header open at
+       its own unclipped width and carries the right-hand buttons off the
+       edge of the screen with it. */
+    min-width: 0;
+}
+
+.dropdown {
+    position: absolute;
+    top: calc(100% + 20px);
+    left: 0;
+    width: min-content;
+    min-width: auto;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+    pointer-events: none;
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+    background: var(--window-background);
+    border-radius: 8px;
+    /* box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); */
+    overflow: hidden;
+    z-index: 20;
+    padding: 12px;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transform-origin: top center;
+    }
+}
+
+.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}

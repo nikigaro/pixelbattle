@@ -1,0 +1,126 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 220px;
+    /* WindowBox's content box has no padding of its own at the top and clips
+       what overflows it, so its first child starts exactly on the clipping
+       edge. Text does not mind - the panels that came before this one all
+       start with some - but a checkbox draws its border as an `outline`,
+       which is painted outside the box and so gets cut off, leaving the top
+       control looking like it is tucked under the panel's title. */
+    padding-top: 4px;
+    padding-left: 4px;
+}
+
+/* A view toggle's label: its own icon, so the control is still recognisable
+   to anyone who used to reach for it in the palette bar. */
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* A toggle whose box is disabled: the label has to look it too, or the control
+   reads as simply unresponsive. */
+.unavailable {
+    color: var(--gray-text);
+    cursor: not-allowed;
+}
+
+.divider {
+    composes: divider from "../../../../styles/utilities.module.css";
+    margin: 2px 0;
+}
+
+.section {
+    color: var(--gray-text);
+    font-size: 0.85em;
+}
+
+/* The moment currently on screen - the primary readout, so it leads. */
+.readout {
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    font-size: 1.05em;
+}
+
+.loading {
+    color: var(--gray-text);
+    margin-left: 4px;
+}
+
+/* The slider and its two steppers read as one control, so they share a row. */
+.scrubber {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.slider {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--window-background-2);
+    color: inherit;
+    cursor: pointer;
+}
+
+.step:hover {
+    background-color: var(--window-background-selected);
+}
+
+/* One arrow icon, turned around for the other direction. */
+.forward {
+    transform: rotate(180deg);
+}
+
+/* A moment typed in full, for the minute the slider cannot address. */
+.moment {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px 6px;
+    border: 1px solid var(--window-background-2);
+    border-radius: 4px;
+    background-color: var(--window-background);
+    color: inherit;
+    font: inherit;
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+    color-scheme: dark;
+}
+
+.ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--gray-text);
+    font-size: 0.78em;
+    font-variant-numeric: tabular-nums;
+}
+
+.hint {
+    color: var(--gray-text);
+    font-size: 0.85em;
+    text-align: center;
+    margin: 0;
+}
+
+.error {
+    color: var(--danger);
+    font-size: 0.85em;
+    text-align: center;
+    margin: 0;
+}

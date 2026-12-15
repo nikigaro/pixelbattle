@@ -1,0 +1,46 @@
+name: Run vitest
+
+on:
+  pull_request:
+  push:
+    branches: [next, main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      NODE_VERSION: "26"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: git submodule update --init -- proto shared i18n
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile
+      - uses: bufbuild/buf-action@v1
+        with:
+          setup_only: true
+      - run: pnpm proto:generate
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+        env:
+          VITE_BACKEND: http://localhost:8080
+          VITE_SOCKET: http://localhost:4080
+      - name: Check distribution notices
+        run: |
+          grep -Fq 'Mozilla Public License Version 2.0' dist/licenses.txt
+          grep -Fq 'Pixelate It!' dist/licenses.txt
+          grep -Fq 'Buf Technologies' dist/licenses.txt
+          grep -Fq 'Copyright 2008 Google Inc.' dist/licenses.txt
+          grep -Fq 'preact - ' dist/dependencies.txt
